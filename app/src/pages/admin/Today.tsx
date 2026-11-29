@@ -90,7 +90,7 @@ export default function Today() {
           fmtLongDay(ymdDate(nextSat), lng),
           saturday.length,
           saturday.map((r) => (
-            <div key={r.id} className="item">
+            <div key={r.id} className="item sat-item">
               <div className="av cal">
                 <Icon name="cal" size={18} />
               </div>

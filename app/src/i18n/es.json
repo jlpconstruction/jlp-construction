@@ -73,8 +73,8 @@
         "d": "Elija un horario entre 9 a.m. y 6 p.m. Jorge lo confirma después de revisar su solicitud."
       },
       {
-        "t": "Cotización por escrito",
-        "d": "Después de la visita, recibe el precio por escrito antes de empezar. El pago se divide en 35%, 35% y 30%."
+        "t": "Su cotización",
+        "d": "Después de la visita, Jorge le envía una cotización antes de empezar."
       }
     ],
     "servicesTitle": "Lo que hacemos",
@@ -216,7 +216,7 @@
       },
       {
         "h": "Con quién la compartimos",
-        "p": "Proveedores de servicios que hacen funcionar este sitio, en nuestro nombre: alojamiento y base de datos, envío de correos y mensajes de texto, Cloudflare Turnstile (una verificación contra spam en el formulario), un servicio de búsqueda de direcciones (Photon de OpenStreetMap) que sugiere direcciones mientras escribe, y un servicio de IA que ayuda a resumir y traducir los detalles del proyecto (no recibe su nombre ni sus datos de contacto)."
+        "p": "Proveedores de servicios que hacen funcionar este sitio, en nuestro nombre: alojamiento y base de datos, envío de correos, Cloudflare Turnstile (una verificación contra spam en el formulario), un servicio de búsqueda de direcciones (Photon de OpenStreetMap) que sugiere direcciones mientras escribe, y un servicio de IA que ayuda a resumir y traducir los detalles del proyecto (no recibe su nombre ni sus datos de contacto)."
       },
       {
         "h": "Fotos del proyecto",
@@ -232,7 +232,7 @@
       },
       {
         "h": "Cotizaciones",
-        "p": "Los rangos de precio que compartimos antes de la visita son solo estimados, no una cotización final. El precio final se da en una cotización o contrato por escrito después de la visita."
+        "p": "Los rangos de precio que compartimos antes de la visita son solo estimados, no una cotización final. Después de la visita, Jorge le envía una cotización. Si el trabajo necesita más de lo esperado una vez empezado, el precio puede cambiar, y Jorge le avisará de inmediato."
       },
       {
         "h": "Accesibilidad",

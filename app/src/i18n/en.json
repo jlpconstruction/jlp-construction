@@ -73,8 +73,8 @@
         "d": "Pick a time between 9 am and 6 pm. Jorge confirms it after he looks over your request."
       },
       {
-        "t": "Written quote",
-        "d": "After the visit, you get the price in writing before any work starts. Payment is split 35%, 35%, and 30%."
+        "t": "Your quote",
+        "d": "After the visit, Jorge sends you a quote before any work starts."
       }
     ],
     "servicesTitle": "What we do",
@@ -216,7 +216,7 @@
       },
       {
         "h": "Who we share it with",
-        "p": "Service providers that run this website, acting on our behalf: hosting & database, email/text delivery, Cloudflare Turnstile (a spam check on the request form), an address-lookup service (OpenStreetMap's Photon) that suggests addresses as you type, and an AI service that helps summarize and translate project details (it does not receive your name or contact details)."
+        "p": "Service providers that run this website, acting on our behalf: hosting & database, email delivery, Cloudflare Turnstile (a spam check on the request form), an address-lookup service (OpenStreetMap's Photon) that suggests addresses as you type, and an AI service that helps summarize and translate project details (it does not receive your name or contact details)."
       },
       {
         "h": "Project photos",
@@ -232,7 +232,7 @@
       },
       {
         "h": "Estimates",
-        "p": "Price ranges shared before a site visit are estimates only, not a binding quote. Your final price is in a written quote/contract after the visit."
+        "p": "Price ranges shared before a site visit are estimates only, not a binding quote. After the visit, Jorge sends you a quote. If the job needs more than expected once work has begun, the price may change, and Jorge will let you know right away."
       },
       {
         "h": "Accessibility",

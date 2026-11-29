@@ -288,6 +288,8 @@ a.item:hover { background: var(--surface-2); }
 .item .grow { flex: 1; min-width: 0; }
 .item .t { font-weight: 600; }
 .item .s { font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* This Saturday on a phone: name and address get the full width, buttons go underneath */
+@media (max-width: 560px) { .sat-item { flex-wrap: wrap; } .sat-item .grow { flex: 1 1 calc(100% - 64px); } .sat-item .btn { flex: 1; justify-content: center; } }
 .av { width: 38px; height: 38px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; color: var(--ink-2); }
 .av.cal { background: var(--accent-soft); color: var(--accent); }
 .empty { padding: 30px; text-align: center; color: var(--ink-3); }
