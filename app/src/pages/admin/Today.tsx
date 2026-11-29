@@ -15,7 +15,7 @@ import { initials, LoadError, RequestItem } from './shared'
 export default function Today() {
   const { t, i18n } = useTranslation()
   const lng = i18n.language
-  const { requests, error } = useAdmin()
+  const { requests, suggested, error } = useAdmin()
   const [payments, setPayments] = useState<PaymentRow[] | null>(null)
 
   useEffect(() => {
@@ -30,12 +30,14 @@ export default function Today() {
   const greet = hour < 12 ? t('admin.today.morning') : hour < 19 ? t('admin.today.afternoon') : t('admin.today.evening')
   const nextSat = upcomingSaturdays(1, new Date(Date.now() - 86400000))[0] // includes today if it's Saturday
 
-  const answer = requests.filter((r) => r.status === 'new')
+  const answer = requests.filter((r) => r.status === 'new' && !suggested.has(r.id))
   const saturday = requests
     .filter((r) => r.status === 'consult' && r.slot && sameDay(r.slot, nextSat))
     .sort((a, b) => a.slot!.localeCompare(b.slot!))
   const followUp = requests.filter(
-    (r) => isOpen(r.status) && r.status !== 'new' && r.follow_up_due && new Date(r.follow_up_due).getTime() <= Date.now() + 86400000,
+    (r) =>
+      suggested.has(r.id) ||
+      (isOpen(r.status) && r.status !== 'new' && r.follow_up_due && new Date(r.follow_up_due).getTime() <= Date.now() + 86400000),
   )
   // Accepted jobs that still owe one of the 35/35/30 payments (or still need a total)
   const toCollect = requests
@@ -122,7 +124,13 @@ export default function Today() {
               <div className="av">{initials(r.name)}</div>
               <div className="grow">
                 <div className="t">{r.name}</div>
-                <div className="s">{r.status === 'quoted' ? t('admin.today.waitingQuote') : t('admin.today.waitingInfo')}</div>
+                <div className="s">
+                  {suggested.has(r.id)
+                    ? t('admin.today.waitingTime', { when: fmtDateTime(r.slot!, lng) })
+                    : r.status === 'quoted'
+                      ? t('admin.today.waitingQuote')
+                      : t('admin.today.waitingInfo')}
+                </div>
               </div>
             </Link>
           )),

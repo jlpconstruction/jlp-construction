@@ -21,8 +21,9 @@ import { LangTag, LoadError, StatusPill, useRoomsText } from './shared'
 import ProjectBrief from './ProjectBrief'
 import PaymentsTracker from './PaymentsTracker'
 import { paymentSummary, type PaymentRow } from '../../lib/payments'
+import { wasSuggested } from '../../lib/suggested'
 
-type MessageKind = 'confirm' | 'info' | 'decline' | 'followup' | 'cancel'
+type MessageKind = 'confirm' | 'info' | 'decline' | 'followup' | 'cancel' | 'propose'
 type Detail = { request: RequestRow | null; photoUrls: string[]; notes: NoteRow[]; payments: PaymentRow[] }
 
 const DAY = 86400000
@@ -149,12 +150,18 @@ export default function RequestDetail() {
     .flatMap(slotsFor)
     .filter((s) => s.getTime() > Date.now() && !taken.has(s.getTime()))
 
-  const book = () => {
+  // Jorge suggests a Saturday time: it's held for this client, and the message asks if it works for them.
+  // The visit is only confirmed once the client says yes and Jorge taps "Confirmar visita".
+  const propose = () => {
     if (!slotPick) return setToast(t('admin.next.pickFirst'))
-    change({ status: 'consult', slot: slotPick, follow_up_due: null }, event('booked', { when: slotPick }), () => {
-      setSlotPick('')
-    }).then(() => openMessageFor('confirm', slotPick))
+    const when = slotPick
+    change({ status: 'new', slot: when, follow_up_due: inDays(2) }, event('proposed', { when }), () => setSlotPick('')).then(() =>
+      openMessageFor('propose', when),
+    )
   }
+
+  // Is the current time one Jorge suggested that the client hasn't said yes to yet?
+  const proposed = r.status === 'new' && wasSuggested(detail.notes, r.slot)
   // The confirmation needs the new time, before the page reloads
   const openMessageFor = (kind: MessageKind, slot: string) =>
     setMessage({
@@ -176,7 +183,7 @@ export default function RequestDetail() {
             </option>
           ))}
         </select>
-        <button type="button" className="btn btn-dark" onClick={book} disabled={busy}>
+        <button type="button" className="btn btn-dark" onClick={propose} disabled={busy}>
           {t('admin.next.book')}
         </button>
       </div>
@@ -202,7 +209,28 @@ export default function RequestDetail() {
   )
   switch (r.status) {
     case 'new':
-      next = r.slot
+      next = proposed
+        ? {
+            // Jorge suggested this time; waiting for the client to say yes
+            title: t('admin.next.proposedTitle'),
+            text: t('admin.next.proposedText', { when: fmtDateTime(r.slot!, lng) }),
+            actions: (
+              <>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={busy}
+                  onClick={() => change({ status: 'consult', follow_up_due: null }, event('booked', { when: r.slot! })).then(() => openMessage('confirm'))}
+                >
+                  <Icon name="check" size={16} /> {t('admin.next.confirm')}
+                </button>
+                {ghost(t('admin.next.resend'), () => openMessage('propose'))}
+                {ghost(t('admin.next.notFit'), () => openMessage('decline'))}
+              </>
+            ),
+            more: slotPicker(t('admin.next.otherTime')),
+          }
+        : r.slot
         ? {
             title: t('admin.next.confirmTitle'),
             text: t('admin.next.confirmText', { name: first, when: fmtDateTime(r.slot, lng) }),

@@ -179,6 +179,19 @@ export async function getRequest(id: string) {
   }
 }
 
+/** History notes for several requests at once, oldest first (Hoy uses them to spot times Jorge suggested). */
+export async function listEventNotes(requestIds: string[]): Promise<{ request_id: string; event: string | null }[]> {
+  if (!requestIds.length) return []
+  const { data, error } = await db()
+    .from('notes')
+    .select('request_id, event, created_at')
+    .in('request_id', requestIds)
+    .not('event', 'is', null)
+    .order('created_at')
+  if (error) throw new ApiError('load_failed')
+  return data as { request_id: string; event: string | null }[]
+}
+
 /** Saves changes to a request; `event` adds an automatic note (e.g. "status:consult"). */
 export async function updateRequest(id: string, patch: Partial<RequestRow>, event?: string) {
   const client = db()

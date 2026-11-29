@@ -4,11 +4,13 @@ import { useTranslation } from 'react-i18next'
 import type { Session } from '@supabase/supabase-js'
 import i18n, { storedLanguage } from '../i18n'
 import { supabase } from '../lib/supabase'
-import { ApiError, listRequests, type RequestRow } from '../lib/api'
+import { ApiError, listEventNotes, listRequests, type RequestRow } from '../lib/api'
+import { wasSuggested } from '../lib/suggested'
 import Icon from './Icon'
 import LanguageToggle from './LanguageToggle'
 
-type AdminContext = { requests: RequestRow[] | null; error: string; reload: () => Promise<void> }
+// `suggested`: new requests whose Saturday time Jorge suggested (waiting for the client's yes)
+type AdminContext = { requests: RequestRow[] | null; suggested: Set<string>; error: string; reload: () => Promise<void> }
 export const useAdmin = () => useOutletContext<AdminContext>()
 
 /**
@@ -41,6 +43,7 @@ export default function AdminLayout() {
   const session = useAdminSession()
   const [requests, setRequests] = useState<RequestRow[] | null>(null)
   const [error, setError] = useState('')
+  const [suggested, setSuggested] = useState<Set<string>>(new Set())
 
   useEffect(() => {
     i18n.changeLanguage(storedLanguage('admin'))
@@ -62,12 +65,21 @@ export default function AdminLayout() {
     if (session === 'in') reload()
   }, [session, reload])
 
+  useEffect(() => {
+    const withTime = (requests ?? []).filter((r) => r.status === 'new' && r.slot)
+    listEventNotes(withTime.map((r) => r.id))
+      .then((notes) =>
+        setSuggested(new Set(withTime.filter((r) => wasSuggested(notes.filter((n) => n.request_id === r.id), r.slot)).map((r) => r.id))),
+      )
+      .catch(() => setSuggested(new Set()))
+  }, [requests])
+
   if (session === 'loading') return <p className="empty">{t('common.loading')}</p>
   if (session === 'denied') return <Navigate to="/admin/login?denied=1" replace />
   // Keep ?error=… from Google/Supabase (e.g. an account that isn't allowed) so the login page can explain it
   if (session === 'out') return <Navigate to={`/admin/login${new URLSearchParams(search).has('error') ? search : ''}`} replace />
 
-  const newCount = requests?.filter((r) => r.status === 'new').length ?? 0
+  const newCount = requests?.filter((r) => r.status === 'new' && !suggested.has(r.id)).length ?? 0
   const nav = [
     ['/admin', t('admin.nav.today'), 'check', newCount],
     ['/admin/requests', t('admin.nav.requests'), 'inbox', 0],
@@ -102,7 +114,7 @@ export default function AdminLayout() {
         </div>
       </nav>
       <main id="main" className="main">
-        <Outlet context={{ requests, error, reload } satisfies AdminContext} />
+        <Outlet context={{ requests, suggested, error, reload } satisfies AdminContext} />
       </main>
     </div>
   )
