@@ -5,7 +5,17 @@ import { ApiError, generateBrief, type Brief, type RequestRow } from '../../lib/
 import { isOpen } from '../../lib/options'
 import { fmtDateTime, money } from '../../lib/time'
 
-const LISTS = ['trabajo_probable', 'en_las_fotos', 'preguntas', 'llevar', 'alertas'] as const
+// "Before you go" (what Jorge acts on) shows first; the rest folds into "More details"
+const BEFORE = [
+  ['alertas', 'info'],
+  ['preguntas', 'chat'],
+  ['llevar', 'note'],
+] as const
+const MORE = [
+  ['trabajo_probable', 'home'],
+  ['en_las_fotos', 'camera'],
+] as const
+const VERDICT_ICON = { visitar: 'check', pedir_info: 'chat', no_encaja: 'info' } as const
 const ERRORS = ['ai_failed', 'not_admin', 'not_configured', 'not_found']
 
 /**
@@ -84,59 +94,68 @@ export default function ProjectBrief({ request: r, onSaved }: { request: Request
 
       {b && !busy && (
         <div lang="es">
-          <p className={`verdict v-${b.veredicto}`}>
-            <strong>{t(`admin.brief.verdict.${b.veredicto}`)}</strong>
-            <span>{b.razon}</span>
-          </p>
-          <p style={{ margin: '0 0 4px' }}>{b.resumen}</p>
-          {b.estimado && (
-            <div className="estimate">
-              <h3>{t('admin.brief.estimate')}</h3>
-              {b.estimado.disponible ? (
-                <>
-                  <p className="estimate-range">
+          {/* At a glance: the answer and the price */}
+          <div className="brief-glance">
+            <div className={`glance verdict v-${b.veredicto}`}>
+              <span className="glance-label">{t('admin.brief.verdictLabel')}</span>
+              <strong className="glance-main">
+                <Icon name={VERDICT_ICON[b.veredicto]} size={20} /> {t(`admin.brief.verdict.${b.veredicto}`)}
+              </strong>
+              <span className="glance-why">{b.razon}</span>
+            </div>
+            {b.estimado && (
+              <div className="glance">
+                <span className="glance-label">{t('admin.brief.estimate')}</span>
+                {b.estimado.disponible ? (
+                  <strong className="glance-main estimate-range">
                     {money(b.estimado.bajo)} – {money(b.estimado.alto)}
-                  </p>
-                  {b.estimado.incluye && <p style={{ margin: '4px 0 0' }}>{b.estimado.incluye}</p>}
-                  {b.estimado.puede_subir.length > 0 && (
-                    <>
-                      <p className="estimate-sub">{t('admin.brief.couldRise')}</p>
-                      <ul>
-                        {b.estimado.puede_subir.map((x, i) => (
-                          <li key={i}>{x}</li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
-                </>
-              ) : (
-                <p style={{ margin: '4px 0 0' }}>
-                  <strong>{t('admin.brief.noEstimate')}</strong> {b.estimado.falta_saber}
-                </p>
-              )}
-              <p className="tiny muted" style={{ margin: '8px 0 0' }}>
-                {t('admin.brief.estimateNote')}
-              </p>
-            </div>
-          )}
-          {LISTS.map((k) =>
-            b[k].length ? (
-              <div key={k} className={k === 'alertas' ? 'brief-list warn' : 'brief-list'}>
-                <h3>{t(`admin.brief.lists.${k}`)}</h3>
-                <ul>
-                  {b[k].map((x, i) => (
-                    <li key={i}>{x}</li>
-                  ))}
-                </ul>
+                  </strong>
+                ) : (
+                  <>
+                    <strong className="glance-main">{t('admin.brief.noEstimate')}</strong>
+                    <span className="glance-why">{b.estimado.falta_saber}</span>
+                  </>
+                )}
+                <span className="glance-note">{t('admin.brief.estimateNote')}</span>
               </div>
-            ) : null,
+            )}
+          </div>
+
+          <p className="brief-summary">{b.resumen}</p>
+
+          {BEFORE.some(([k]) => b[k].length > 0) && (
+            <>
+              <h3 className="brief-section">{t('admin.brief.before')}</h3>
+              {BEFORE.map(([k, icon]) => (
+                <BriefList key={k} icon={icon} title={t(`admin.brief.lists.${k}`)} items={b[k]} warn={k === 'alertas'} />
+              ))}
+            </>
           )}
-          {b.descripcion_es && (
-            <div className="brief-list">
-              <h3>{t('admin.brief.translated')}</h3>
-              <p className="brief-quote">{b.descripcion_es}</p>
-            </div>
-          )}
+
+          <details className="brief-more">
+            <summary>{t('admin.brief.more')}</summary>
+            {b.estimado?.disponible && (
+              <>
+                {b.estimado.incluye && (
+                  <div className="brief-list">
+                    <h4>{t('admin.brief.includes')}</h4>
+                    <p>{b.estimado.incluye}</p>
+                  </div>
+                )}
+                <BriefList icon="plus" title={t('admin.brief.couldRise')} items={b.estimado.puede_subir} />
+              </>
+            )}
+            {MORE.map(([k, icon]) => (
+              <BriefList key={k} icon={icon} title={t(`admin.brief.lists.${k}`)} items={b[k]} />
+            ))}
+            {b.descripcion_es && (
+              <div className="brief-list">
+                <h4>{t('admin.brief.translated')}</h4>
+                <p className="brief-quote">{b.descripcion_es}</p>
+              </div>
+            )}
+          </details>
+
           <p className="tiny muted" style={{ margin: '12px 0 0' }}>
             {t('admin.brief.footer', {
               when: r.ai_brief_at ? fmtDateTime(r.ai_brief_at, 'es') : '',
@@ -146,5 +165,22 @@ export default function ProjectBrief({ request: r, onSaved }: { request: Request
         </div>
       )}
     </section>
+  )
+}
+
+/** One short list in the brief, with an icon. Hidden when empty. */
+function BriefList({ icon, title, items, warn = false }: { icon: string; title: string; items: string[]; warn?: boolean }) {
+  if (!items.length) return null
+  return (
+    <div className={warn ? 'brief-list warn' : 'brief-list'}>
+      <h4>
+        <Icon name={icon} size={17} /> {title}
+      </h4>
+      <ul>
+        {items.map((x, i) => (
+          <li key={i}>{x}</li>
+        ))}
+      </ul>
+    </div>
   )
 }

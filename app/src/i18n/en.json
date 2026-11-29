@@ -560,6 +560,10 @@
         "not_found": "Request not found."
       },
       "estimate": "Rough estimate (your prices)",
+      "verdictLabel": "Verdict",
+      "before": "Before you go",
+      "more": "More details",
+      "includes": "What's included",
       "couldRise": "Could go up for:",
       "noEstimate": "No estimate yet.",
       "estimateNote": "Only you see this. It's an estimate, not a quote: you set the final price after the visit."

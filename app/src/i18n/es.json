@@ -560,6 +560,10 @@
         "not_found": "No se encontró la solicitud."
       },
       "estimate": "Estimado aproximado (sus precios)",
+      "verdictLabel": "Veredicto",
+      "before": "Antes de ir",
+      "more": "Más detalles",
+      "includes": "Qué incluye",
       "couldRise": "Puede subir por:",
       "noEstimate": "Todavía sin estimado.",
       "estimateNote": "Solo usted ve esto. Es un estimado, no una cotización: usted pone el precio final después de la visita."
