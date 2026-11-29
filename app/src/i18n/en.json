@@ -206,7 +206,6 @@
   },
   "policies": {
     "title": "Privacy, Terms & Accessibility",
-    "draft": "Draft outline. Final wording to be reviewed by an attorney before launch.",
     "sections": [
       {
         "h": "What we collect",
@@ -229,8 +228,8 @@
         "p": "Text messages are how we handle your request and project: scheduling, updates, and payment reminders. We never send marketing texts. Reply STOP at any time, and we'll stop texting and use email or phone instead. Your project and payment schedule don't change."
       },
       {
-        "h": "How long we keep it",
-        "p": "Requests that don't become projects are deleted after 12–24 months [to be confirmed]. Contact us to request a copy or deletion of your information at any time."
+        "h": "Deleting your information",
+        "p": "Contact us at any time to have your information deleted, including your photos."
       },
       {
         "h": "Estimates",

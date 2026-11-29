@@ -8,7 +8,6 @@ export default function Policies() {
     <section className="sect">
       <div className="wrap" style={{ maxWidth: 780 }}>
         <h1 style={{ fontSize: 'clamp(30px, 4vw, 40px)' }}>{t('policies.title')}</h1>
-        <p className="tips">{t('policies.draft')}</p>
         {sections.map((s) => (
           <div key={s.h}>
             <h2 style={{ fontSize: 20, marginTop: 28 }}>{s.h}</h2>

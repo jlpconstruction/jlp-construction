@@ -206,7 +206,6 @@
   },
   "policies": {
     "title": "Privacidad, términos y accesibilidad",
-    "draft": "Borrador. El texto final debe ser revisado por un abogado antes del lanzamiento.",
     "sections": [
       {
         "h": "Qué información recopilamos",
@@ -229,8 +228,8 @@
         "p": "Los mensajes de texto son la forma en que manejamos su solicitud y su proyecto: citas, avisos y recordatorios de pago. Nunca enviamos mensajes de publicidad. Responda STOP o ALTO en cualquier momento y dejaremos de enviarle mensajes; usaremos correo o teléfono. Su proyecto y su plan de pagos no cambian."
       },
       {
-        "h": "Cuánto tiempo la guardamos",
-        "p": "Las solicitudes que no se convierten en proyectos se borran después de 12–24 meses [por confirmar]. Comuníquese con nosotros para pedir una copia o el borrado de su información en cualquier momento."
+        "h": "Borrar su información",
+        "p": "Comuníquese con nosotros en cualquier momento para que borremos su información, incluidas sus fotos."
       },
       {
         "h": "Cotizaciones",
