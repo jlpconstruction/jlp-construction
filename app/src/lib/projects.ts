@@ -11,6 +11,25 @@ export type Project = {
   services: Service[]
 }
 
+/**
+ * Each photo in public/work also has smaller WebP copies (made from the .jpg):
+ * -160 (thumbnail buttons), -700 and -1050 (cards), and -1400 (the Home hero only).
+ * Phones download the size that fits their screen instead of the full camera photo.
+ */
+const webp = (jpg: string, w: number) => jpg.replace(/\.jpg$/, `-${w}.webp`)
+export const CARD_SIZES = '(max-width: 760px) calc(100vw - 32px), 400px'
+export const cardImg = (jpg: string) => ({
+  src: webp(jpg, 700),
+  srcSet: `${webp(jpg, 700)} 700w, ${webp(jpg, 1050)} 1050w`,
+  sizes: CARD_SIZES,
+})
+export const heroImg = (jpg: string) => ({
+  src: webp(jpg, 1050),
+  srcSet: `${webp(jpg, 700)} 700w, ${webp(jpg, 1050)} 1050w, ${webp(jpg, 1400)} 1400w`,
+  sizes: '(max-width: 900px) 100vw, 50vw',
+})
+export const thumbImg = (jpg: string) => webp(jpg, 160)
+
 export const WORK_CATS = ['all', 'bathroom', 'basement', 'living', 'floorsDoors'] as const
 
 export const PROJECTS: Project[] = [

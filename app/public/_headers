@@ -1,0 +1,8 @@
+# Cloudflare Pages caching rules.
+# Files in /assets have a fingerprint in their name, so they can be cached for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Jorge's work photos rarely change: keep them for a week.
+/work/*
+  Cache-Control: public, max-age=604800

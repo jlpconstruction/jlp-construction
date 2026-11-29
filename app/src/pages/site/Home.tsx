@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import Icon from '../../components/Icon'
 import { SERVICES } from '../../lib/options'
-import { PROJECTS } from '../../lib/projects'
+import { cardImg, heroImg, PROJECTS } from '../../lib/projects'
 import { WorkCard } from './OurWork'
 
 // Jorge's real work (from his Facebook page). `pos` picks the part of each tall photo to show.
@@ -36,7 +36,7 @@ export default function Home() {
             </div>
             <p className="small serving">{t('home.serving')}</p>
           </div>
-          <img className="hero-shot" src="/work/c1.jpg" alt={t('home.heroAlt')} fetchPriority="high" />
+          <img className="hero-shot" {...heroImg('/work/c1.jpg')} alt={t('home.heroAlt')} fetchPriority="high" />
         </div>
       </section>
 
@@ -48,7 +48,7 @@ export default function Home() {
           <div className="cards g3">
             {SERVICES.map((s) => (
               <Link key={s} className="card svc has-photo" to="/services">
-                <img className="svc-photo" src={SERVICE_PHOTO[s].src} alt="" loading="lazy" style={{ objectPosition: SERVICE_PHOTO[s].pos }} />
+                <img className="svc-photo" {...cardImg(SERVICE_PHOTO[s].src)} alt="" loading="lazy" style={{ objectPosition: SERVICE_PHOTO[s].pos }} />
                 <h3>{t(`options.services.${s}.name`)}</h3>
                 <p>{t(`options.services.${s}.desc`)}</p>
               </Link>

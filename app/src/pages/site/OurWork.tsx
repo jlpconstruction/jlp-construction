@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { PROJECTS, WORK_CATS, type Project } from '../../lib/projects'
+import { cardImg, PROJECTS, thumbImg, WORK_CATS, type Project } from '../../lib/projects'
 
 /** One project: a Before/After switch when there's a real "before", and small photos to flip through. */
-export function WorkCard({ p }: { p: Project }) {
+/** `first`: the card at the top of the page loads its photo right away instead of waiting. */
+export function WorkCard({ p, first = false }: { p: Project; first?: boolean }) {
   const { t } = useTranslation()
   const [showBefore, setShowBefore] = useState(false)
   const [current, setCurrent] = useState(0)
@@ -15,9 +16,10 @@ export function WorkCard({ p }: { p: Project }) {
     <article className="card proj">
       <div className="proj-img tall">
         <img
-          src={src}
+          {...cardImg(src)}
           alt={showBefore ? t('work.altBefore', { title }) : t('work.altPhoto', { title, n: current + 1, total: p.photos.length })}
-          loading="lazy"
+          loading={first ? 'eager' : 'lazy'}
+          fetchPriority={first ? 'high' : 'auto'}
         />
         {p.before && (
           <div className="ba" role="group" aria-label={t('work.beforeOrAfter')}>
@@ -43,7 +45,7 @@ export function WorkCard({ p }: { p: Project }) {
                 setShowBefore(false)
               }}
             >
-              <img src={photo} alt="" loading="lazy" />
+              <img src={thumbImg(photo)} alt="" loading="lazy" width={56} height={56} />
             </button>
           ))}
         </div>
@@ -83,8 +85,8 @@ export default function OurWork() {
           ))}
         </div>
         <div className="cards g3">
-          {list.map((p) => (
-            <WorkCard key={p.id} p={p} />
+          {list.map((p, i) => (
+            <WorkCard key={p.id} p={p} first={i === 0} />
           ))}
         </div>
         <div className="cta-band" style={{ marginTop: 40 }}>
