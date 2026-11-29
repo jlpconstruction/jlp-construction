@@ -87,7 +87,6 @@ export default function OurWork() {
             <WorkCard key={p.id} p={p} />
           ))}
         </div>
-        <p className="small muted mt">{t('work.photosNote')}</p>
         <div className="cta-band" style={{ marginTop: 40 }}>
           <div>
             <h2>{t('work.ctaTitle')}</h2>
