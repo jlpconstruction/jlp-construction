@@ -16,6 +16,8 @@ const MORE = [
   ['en_las_fotos', 'camera'],
 ] as const
 const VERDICT_ICON = { visitar: 'check', pedir_info: 'chat', no_encaja: 'info' } as const
+// Jorge prefers jobs of about $350 or more (he sometimes takes smaller ones)
+const PREFERRED_MIN = 350
 const ERRORS = ['ai_failed', 'not_admin', 'not_configured', 'not_found']
 
 /**
@@ -107,9 +109,14 @@ export default function ProjectBrief({ request: r, onSaved }: { request: Request
               <div className="glance">
                 <span className="glance-label">{t('admin.brief.estimate')}</span>
                 {b.estimado.disponible ? (
-                  <strong className="glance-main estimate-range">
-                    {money(b.estimado.bajo)} – {money(b.estimado.alto)}
-                  </strong>
+                  <>
+                    <strong className="glance-main estimate-range">
+                      {money(b.estimado.bajo)} – {money(b.estimado.alto)}
+                    </strong>
+                    {b.estimado.bajo < PREFERRED_MIN && (
+                      <span className="glance-below">{t('admin.brief.belowMin', { amount: money(PREFERRED_MIN) })}</span>
+                    )}
+                  </>
                 ) : (
                   <>
                     <strong className="glance-main">{t('admin.brief.noEstimate')}</strong>

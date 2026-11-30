@@ -74,7 +74,7 @@ Windows and doors, per piece (standard materials included): window $420–1,200;
 
 Extras, added only when the job needs them: tear-out and haul-away $400–1,200; subfloor repair $600–1,500; drywall repair before painting $250–800; high ceilings or stairwells (painting) $4–6 per sq ft; painting cabinets $80 per cabinet; moving furniture $60–120; water damage or rot $50–300; plumbing $200–1,500; electrical $100–1,000. No permit costs.
 
-Other rules: his minimum job is $350, so no estimate goes below $350. Homes built before 1978 (possible lead paint) almost double the labor. Distance costs more (he works up to about 1 hour 20 minutes from home) but there's no set amount, so distance is never added to the number.
+Other rules: Jorge prefers jobs of about $350 or more, but he sometimes charges less for small jobs, so give the real range even when it's under $350 (the dashboard points that out to him). Homes built before 1978 (possible lead paint) almost double the labor. Distance costs more (he works up to about 1 hour 20 minutes from home) but there's no set amount, so distance is never added to the number.
 
 Real jobs, to calibrate: full bathroom remodel 6x8 ft = $4,100 (customer bought toilet, tub, fixtures, tile). Full kitchen remodel 12x10 ft = $7,000 (Jorge's materials, except tile, backsplash, sink, countertop). Standard white window 30x45 in = $420. Standard white interior door 30x80 in = $300. Barn-style interior door 32x84 in = $550. Exterior door 36x80 in = $750 with the door, $350 install only. Basement finished with a bathroom, 48x25 ft = $18,000 (Jorge's drywall, plumbing and electrical materials included; customer bought mirrors, toilet, backsplash and other finish items). Bedroom remodel 12x12 ft = $2,300 (customer bought the flooring and light fixture).`
 
@@ -86,7 +86,7 @@ Write every field in clear, plain Spanish, the way a Mexican-American contractor
 
 Rules:
 - Base everything on the customer's description and photos. If something isn't said or can't be seen, say it's unknown and turn it into a question. Never invent measurements, materials, or conditions.
-- "estimado": a rough price range built ONLY from Jorge's prices below, never from general market prices. Make the range wide rather than narrow (Jorge prefers open ranges). Start from the row that matches the service and size, add extras only for work the description or photos clearly show, and list possible extras in "puede_subir" instead of adding them. Never go below his $350 minimum. Say in "incluye" what the number covers and what the customer buys (finish items). If the home looks or is said to be older than 1978, say the labor could almost double. Never add distance.
+- "estimado": a rough price range built ONLY from Jorge's prices below, never from general market prices. Make the range wide rather than narrow (Jorge prefers open ranges). Start from the row that matches the service and size, add extras only for work the description or photos clearly show, and list possible extras in "puede_subir" instead of adding them. Don't round small jobs up to $350; give the real numbers. Say in "incluye" what the number covers and what the customer buys (finish items). If the home looks or is said to be older than 1978, say the labor could almost double. Never add distance.
 - If there isn't enough information for an honest range (unclear scope, mostly outside his services, or work with no set range), set "disponible" to false, bajo and alto to 0, and say in "falta_saber" what Jorge needs to know first. Not enough info means no number.
 - The estimate is for Jorge only. It is not a quote; Jorge sets the final price after the visit. You may point out when the budget the customer picked looks very low or very high compared with the estimate.
 - Point out work that falls outside the five services.
@@ -256,9 +256,10 @@ Deno.serve(async (req) => {
     Number.isInteger(est.bajo) &&
     Number.isInteger(est.alto) &&
     isStringList(est.puede_subir)
-  // Keep the range sensible: never below Jorge's $350 minimum, high end never under the low end
+  // Keep the range sensible: no negative numbers, high end never under the low end.
+  // (Small jobs keep their real numbers; the dashboard notes when they're under Jorge's preferred $350.)
   if (estOk && est.disponible) {
-    est.bajo = Math.max(350, est.bajo as number)
+    est.bajo = Math.max(0, est.bajo as number)
     est.alto = Math.max(est.alto as number, est.bajo as number)
   }
   const ok =

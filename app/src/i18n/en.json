@@ -567,6 +567,7 @@
       "includes": "What's included",
       "couldRise": "Could go up for:",
       "noEstimate": "No estimate yet.",
+      "belowMin": "Under your preferred {{amount}} minimum",
       "estimateNote": "Only you see this. It's an estimate, not a quote: you set the final price after the visit."
     },
     "pay": {

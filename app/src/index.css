@@ -308,6 +308,7 @@ a.item:hover { background: var(--surface-2); }
 .glance-main.estimate-range { font-size: 26px; font-weight: 700; }
 .glance-why { font-size: 15px; color: var(--ink-2); line-height: 1.4; }
 .glance-note { font-size: 12px; color: var(--ink-3); line-height: 1.4; margin-top: 2px; }
+.glance-below { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 2px 10px; }
 .glance.verdict { border-left: 5px solid; }
 .verdict.v-visitar { border-left-color: var(--ok); } .verdict.v-visitar .glance-main { color: var(--ok); }
 .verdict.v-pedir_info { border-left-color: var(--warn); } .verdict.v-pedir_info .glance-main { color: var(--warn); }
